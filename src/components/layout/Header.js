@@ -148,7 +148,7 @@ export function Header({ user = null, canSignIn = false, live = false, menu = nu
               <Link href="/join" className={styles.join} onClick={closePanels}>
                 Join
               </Link>
-              <a href={`/api/auth/login?return=${encodeURIComponent(pathname)}`} className={styles.signIn}>
+              <a href="/api/auth/login?return=%2Fdiscussions" className={styles.signIn}>
                 Sign in
               </a>
             </>

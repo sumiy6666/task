@@ -6,7 +6,10 @@ import { createKeyPair, SCOPES } from '@/lib/discourse/user-api-key';
 
 // Sends the member to Discourse to sign in and approve a User API Key.
 export async function GET(request) {
-  const returnTo = safeReturnPath(request.nextUrl.searchParams.get('return'));
+  // After signing in members land on Discussions, unless sign-in was needed
+  // to carry on somewhere specific (writing a post, replying to one…).
+  const asked = safeReturnPath(request.nextUrl.searchParams.get('return'));
+  const returnTo = ['/', '/signin', '/join'].includes(asked.split('?')[0]) ? '/discussions' : asked;
   if (!isSignInEnabled()) return NextResponse.redirect(new URL(returnTo, request.url));
 
   const origin = process.env.APP_URL?.replace(/\/+$/, '') || request.nextUrl.origin;
