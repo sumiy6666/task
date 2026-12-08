@@ -8,9 +8,11 @@ const TEXT_FIELDS = ['title', 'firstName', 'lastName', 'email', 'phone', 'compan
 
 // "https://", added when a member types "linkedin.com/in/…".
 const withScheme = (link) => (link && !/^https?:\/\//i.test(link) ? `https://${link}` : link);
-const isLinkedIn = (link) => {
+// Any web address: a company website or a LinkedIn profile.
+const isWebLink = (link) => {
   try {
-    return /(^|\.)linkedin\.com$/i.test(new URL(link).hostname);
+    const url = new URL(link);
+    return /^https?:$/.test(url.protocol) && url.hostname.includes('.');
   } catch {
     return false;
   }
@@ -30,18 +32,19 @@ export async function POST(request) {
     // A hidden field people never see; bots fill it in.
     if (String(body.website || '').trim()) return Response.json({ ok: true }, { status: 201 });
 
-    // Everything but the topics is required.
+    // Required: title, name, email, company, designation, country (the form's
+    // "Location") and a website/LinkedIn link. Phone and city are optional
+    // (the join form no longer asks for them), but a phone given must be valid.
     const missing = [
       !TITLES.includes(form.title) && 'your title',
       !form.firstName && 'your first name',
       !form.lastName && 'your last name',
-      !EMAIL.test(form.email) && 'a valid business email',
-      !isPhone(form.phone) && 'a valid phone number',
+      !EMAIL.test(form.email) && 'a valid email',
+      form.phone && !isPhone(form.phone) && 'a valid phone number',
       !form.company && 'your company',
       !form.designation && 'your designation',
-      !form.city && 'your city',
-      !isCountry(form.country) && 'your country',
-      !isLinkedIn(form.profileLink) && 'your LinkedIn profile link',
+      !isCountry(form.country) && 'your location',
+      !isWebLink(form.profileLink) && 'a valid website or LinkedIn profile link',
     ].filter(Boolean);
     if (missing.length) return Response.json({ error: `Please enter ${missing.join(', ')}.` }, { status: 422 });
 
@@ -51,7 +54,7 @@ export async function POST(request) {
         name: `${form.firstName} ${form.lastName}`,
         organisation: form.company,
         role: form.designation,
-        location: `${form.city}, ${form.country}`,
+        location: form.city ? `${form.city}, ${form.country}` : form.country,
       }),
       { status: 201 }
     );

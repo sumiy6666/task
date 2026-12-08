@@ -34,8 +34,11 @@ export default async function RootLayout({ children }) {
   const [menu, nextEvent] = await Promise.all([user ? loadMenu() : null, loadNextEvent()]);
 
   return (
-    <html lang="en" className={avenirStandIn.variable}>
-      <body>
+    // Browser extensions (Grammarly, password managers, ...) add attributes to
+    // <html> and <body> before React loads; ignore those differences here.
+    // This only covers these two tags' own attributes, not their children.
+    <html lang="en" className={avenirStandIn.variable} suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <Header user={user} canSignIn={isSignInEnabled()} live={isDiscourseConfigured()} menu={menu} />
         <Suspense fallback={null}>
           <SignInNotice />

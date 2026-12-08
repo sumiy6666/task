@@ -46,7 +46,8 @@ export async function requestSignup({ name, email, phone, organisation, role, ti
   const organisationField = fields.find((f) => f !== phoneField && ORGANISATION_FIELD.test(f.name));
   const roleField = fields.find((f) => f !== phoneField && ROLE_FIELD.test(f.name));
   const user_fields = {};
-  if (phoneField) user_fields[phoneField.id] = phone;
+  // The join form no longer asks for a phone; set it only when one is given.
+  if (phoneField && phone) user_fields[phoneField.id] = phone;
   if (organisationField) user_fields[organisationField.id] = organisation;
   if (roleField) user_fields[roleField.id] = role;
   // Every answer from the Join form, on one line: admins see this field in

@@ -53,7 +53,7 @@ export function TopicsInput({ value, onChange, suggestions = [], label }) {
           onBlur={() => text.trim() && add(text)}
           list={listId}
           aria-label={label}
-          placeholder={value.length ? '' : 'Type a topic and press Enter'}
+          placeholder={value.length ? '' : 'Add a topic'}
         />
       )}
       <datalist id={listId}>

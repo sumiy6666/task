@@ -12,7 +12,33 @@
 /* ---- What you can do here ---- */
 
 .offerGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: min(2.92vw, 38px); }
-.offer { border-radius: min(1.46vw, 19px); padding: min(1.54vw, 20px) min(1.69vw, 22px) min(2vw, 26px) min(2.15vw, 28px); color: #fff; min-height: min(17.08vw, 222px); }
+.offer { perspective: 1200px; border-radius: min(1.46vw, 19px); outline: none; }
+.offer:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #11a0db; }
+/* Both faces share one grid cell, so the card is as tall as the taller face. */
+.offerInner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+.offerFace {
+  grid-area: 1 / 1;
+  border-radius: min(1.46vw, 19px);
+  padding: min(1.54vw, 20px) min(1.69vw, 22px) min(2vw, 26px) min(2.15vw, 28px);
+  color: #fff;
+  min-height: min(17.08vw, 222px);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.offerBack { transform: rotateY(180deg); display: flex; align-items: center; }
+/* Hover on mouse screens; focus covers taps on touch screens and keyboards. */
+@media (hover: hover) {
+  .offer:hover .offerInner { transform: rotateY(180deg); }
+}
+.offer:focus-within .offerInner { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .offerInner { transition: none; }
+}
 .offerHead { display: flex; align-items: center; gap: min(2.15vw, 28px); margin-bottom: min(2vw, 26px); }
 .iconCircle {
   display: flex;
@@ -126,8 +152,8 @@
   .sectionTitle { font-size: 14px; margin-bottom: 22px; }
 
   .offerGrid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .offer { border-radius: 18px; padding: 20px 22px 24px; min-height: 0; }
-  .offerHead { gap: 18px; margin-bottom: 16px; }
+  .offer { border-radius: 18px; }
+  .offerFace { border-radius: 18px; padding: 20px 22px 24px; min-height: 0; }  .offerHead { gap: 18px; margin-bottom: 16px; }
   .iconCircle { width: 56px; height: 56px; }
   .iconCircle svg { width: 26px; height: 26px; }
   .offerTitle { font-size: 17px; }
