@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
-import { cookieOptions, KEY_COOKIE, PENDING_COOKIE, safeReturnPath } from '@/lib/discourse/session';
+import { CLIENT_COOKIE, cookieOptions, KEY_COOKIE, PENDING_COOKIE, safeReturnPath } from '@/lib/discourse/session';
 import { decryptPayload } from '@/lib/discourse/user-api-key';
+import { isFirstSignIn } from '@/lib/discourse/first-sign-in';
 
 // Discourse redirects here with ?payload=<encrypted {key, nonce}> after the
 // member approves the app.
@@ -32,7 +33,11 @@ export async function GET(request) {
   }
   if (!data?.key || data.nonce !== pending.nonce) return fail('failed');
 
-  const response = NextResponse.redirect(new URL(returnTo, request.url));
+  // A member's very first sign-in lands on the home page; after that, on
+  // Discussions (or the page they were heading to).
+  const clientId = request.cookies.get(CLIENT_COOKIE)?.value;
+  const first = returnTo === '/discussions' && clientId ? await isFirstSignIn(data.key, clientId) : false;
+  const response = NextResponse.redirect(new URL(first ? '/' : returnTo, request.url));
   response.cookies.set(KEY_COOKIE, data.key, cookieOptions(60 * 60 * 24 * 180));
   response.cookies.delete(PENDING_COOKIE);
   return response;
