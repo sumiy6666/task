@@ -23,7 +23,7 @@
        saturation, takes that out so only the design's navy shows. */
     linear-gradient(to right, #112554 0%, rgba(28, 20, 62, 0) 62%),
     linear-gradient(to right, #808080 0%, #808080 18%, rgba(128, 128, 128, 0) 38%),
-    url('/images/herobanner2.jpg') center / cover;
+    url('/images/joinbanner.jpg') 70% 40% / 125% auto;
   background-blend-mode: normal, saturation, normal;
   box-shadow: 0 calc(6 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, 0.1);
   color: #fff;
@@ -362,12 +362,10 @@ select.input {
 .reasonText {
   position: relative;
   font-size: calc(19 * var(--u));
-  font-weight: 300;
+  font-weight: 600;
   line-height: 1.5;
-  font-variation-settings: 'wght' 300;
+  font-variation-settings: 'wght' 600;
 }
-.reasonTitle { display: none; font-weight: 600; font-variation-settings: 'wght' 600; }
-.reasonActive .reasonTitle { display: block; animation: pop 0.3s ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .reason, .reason::before { transition: none; }
 }
@@ -411,7 +409,7 @@ select.input {
     background:
       linear-gradient(to bottom, rgba(17, 37, 84, 0.9), rgba(28, 20, 62, 0.75)),
       linear-gradient(#808080, #808080),
-      url('/images/herobanner2.jpg') center / cover;
+      url('/images/joinbanner.jpg') center / cover;
   }
   .heroIntro { padding: 8px 0 28px; }
   .heroTitle { font-size: 26px; }

@@ -16,11 +16,11 @@ const QuoteMark = ({ className }) => (
   </svg>
 );
 
-// "Why you should join", in members' own words.
+// "See what others have to say": members in their own words.
 export function MemberVoices() {
   return (
     <section className={`${styles.panel} ${styles.voices}`}>
-      <Reveal as="h2" className={styles.sectionTitle}>Why you should join</Reveal>
+      <Reveal as="h2" className={styles.sectionTitle}>See What Others Have To Say</Reveal>
       <Reveal stagger={150} className={styles.quoteGrid}>
         {voices.map((v) => (
           <figure key={v.text} className={styles.quote} style={{ backgroundColor: v.bg }}>

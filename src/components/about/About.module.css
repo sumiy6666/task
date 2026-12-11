@@ -39,7 +39,7 @@
 @media (prefers-reduced-motion: reduce) {
   .offerInner { transition: none; }
 }
-.offerHead { display: flex; align-items: center; gap: min(2.15vw, 28px); margin-bottom: min(2vw, 26px); }
+.offerHead { display: flex; flex-direction: column; align-items: flex-start; gap: min(1.85vw, 24px); margin-bottom: min(2vw, 26px); }
 .iconCircle {
   display: flex;
   align-items: center;
@@ -52,7 +52,7 @@
   color: #11a0db;
 }
 .iconCircle svg { width: min(2.38vw, 31px); height: min(2.38vw, 31px); }
-.offerTitle { font-size: min(1.31vw, 17px); font-weight: 400; line-height: 1.15; }
+.offerTitle { font-size: min(2.08vw, 27px); font-weight: 800; font-variation-settings: 'wght' 800; line-height: 1.15; }
 .offerText { font-size: min(1.12vw, 14.6px); font-weight: 400; line-height: 1.45; }
 
 /* ---- AV Platform photo card and the tabbed panel ---- */
@@ -156,7 +156,7 @@
   .offerFace { border-radius: 18px; padding: 20px 22px 24px; min-height: 0; }  .offerHead { gap: 18px; margin-bottom: 16px; }
   .iconCircle { width: 56px; height: 56px; }
   .iconCircle svg { width: 26px; height: 26px; }
-  .offerTitle { font-size: 17px; }
+  .offerTitle { font-size: 23px; }
   .offerText { font-size: 15px; }
 
   .sides { grid-template-columns: 1fr; gap: 20px; }

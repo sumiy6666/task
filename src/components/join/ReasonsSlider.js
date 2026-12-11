@@ -5,8 +5,8 @@ import styles from './Join.module.css';
 
 const AUTOPLAY_MS = 4000;
 
-// A looping slider of reasons. The centre card is zoomed in and blue with its
-// bold title; its neighbours sit either side in grey (on phones they peek in).
+// A looping slider of reasons. The centre card is zoomed in and blue; its
+// neighbours sit either side in grey (on phones they peek in).
 // Arrows, a click on a side card or a swipe move it; it also moves on
 // its own, pausing while the pointer or keyboard focus is on it.
 export function ReasonsSlider({ title, reasons }) {
@@ -63,12 +63,12 @@ export function ReasonsSlider({ title, reasons }) {
       </div>
 
       <div className={styles.reasonsTrack} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => { swipeStart.current = null; }}>
-        {reasons.map(({ title: heading, text }, i) => {
+        {reasons.map((text, i) => {
           const offset = offsetOf(i);
           const side = Math.abs(offset) === 1;
           return (
             <div
-              key={heading}
+              key={text}
               className={`${styles.reason} ${offset === 0 ? styles.reasonActive : ''} ${Math.abs(offset) > 1 ? styles.reasonHidden : ''}`}
               style={{ '--offset': offset }}
               role="group"
@@ -77,10 +77,7 @@ export function ReasonsSlider({ title, reasons }) {
               aria-hidden={offset !== 0}
               onClick={side ? () => go(offset) : undefined}
             >
-              <p className={styles.reasonText}>
-                <strong className={styles.reasonTitle}>{heading}</strong>
-                {text}
-              </p>
+              <p className={styles.reasonText}>{text}</p>
             </div>
           );
         })}
