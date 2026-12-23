@@ -67,7 +67,7 @@ export default async function JoinPage({ searchParams }) {
           <PollWidget poll={live?.poll} />
         </div>
         <div className={home.colNews}>
-          <Faq items={FAQS} defaultOpen={2} />
+          <Faq items={FAQS} />
         </div>
       </section>
     </main>

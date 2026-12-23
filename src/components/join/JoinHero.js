@@ -18,7 +18,10 @@ function Field({ label, group, children }) {
   const Tag = group ? 'div' : 'label';
   return (
     <Tag className={styles.field}>
-      <span className={styles.label}>{label}</span>
+      <span className={styles.label}>
+        {label}
+        <span className={styles.requiredMark} aria-hidden="true"> *</span>
+      </span>
       {children}
     </Tag>
   );
@@ -121,7 +124,7 @@ export function JoinHero({ topics = [], countries = [] }) {
               <input className={styles.input} type="url" value={form.profileLink} onChange={set('profileLink')} placeholder="Link here" autoComplete="url" required />
             </Field>
             <div className={styles.field}>
-              <span className={styles.label}>Topics of Interest</span>
+              <span className={styles.label}>Topics of Interest <span className={styles.optionalMark}>(optional)</span></span>
               <TopicsInput value={form.topics} onChange={(t) => setForm((f) => ({ ...f, topics: t }))} suggestions={topics} label="Topics of Interest" />
             </div>
           </div>
