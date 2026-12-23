@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { href: '/poll', label: 'POLLS' },
   { href: '/events', label: 'EVENTS' },
   { href: '/members', label: 'MEMBERS' },
-  { href: '/discussions', label: 'MY DASHBOARD' },
+  { href: '/profile', label: 'MY DASHBOARD' },
 ];
 
 const ICON_LINKS = [

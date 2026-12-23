@@ -79,10 +79,10 @@ export function AccordionMenu({ menu = null }) {
         </Link>
       </li>
       <li className={styles.menuItem}>
-        <div className={styles.menuItemHeader} onClick={() => toggleItem('My Dashboard')}>
+        <Link href="/profile" className={styles.menuItemHeader}>
           <span>My Dashboard</span>
-          <span className={styles.expandIcon}>{expandedItem === 'My Dashboard' ? '-' : '+'}</span>
-        </div>
+          <span className={styles.expandIcon}>+</span>
+        </Link>
       </li>
     </ul>
   );

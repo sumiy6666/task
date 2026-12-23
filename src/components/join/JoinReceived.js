@@ -1,9 +1,6 @@
 import { Check } from 'lucide-react';
 import styles from './Join.module.css';
 
-// Where "email us" goes. Placeholder: confirm the right inbox.
-const HELP_EMAIL = 'support@avcommunity.com';
-
 // done: ticked off; current: where the request is now (the raised white
 // card); next: still to come.
 const STEPS = [
@@ -44,8 +41,7 @@ export function JoinReceived() {
       </ol>
 
       <p className={`${styles.receivedNote} rise-in`} style={{ '--delay': '0.85s' }}>
-        Nothing in your inbox by then? Check your spam folder, or <a href={`mailto:${HELP_EMAIL}`}>email us</a> and we&apos;ll
-        look into it right away.
+        Our team reviews every membership request personally. You will hear from us within 24 hours.
       </p>
     </section>
   );

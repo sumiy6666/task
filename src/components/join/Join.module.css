@@ -114,8 +114,10 @@ select.input {
   display: inline-flex;
   align-items: center;
   gap: calc(20 * var(--u));
-  height: calc(26 * var(--u));
-  padding: 0 calc(10 * var(--u)) 0 calc(16 * var(--u));
+  min-height: calc(26 * var(--u));
+  max-width: 100%;
+  padding: calc(3 * var(--u)) calc(10 * var(--u)) calc(3 * var(--u)) calc(16 * var(--u));
+  line-height: 1.2;
   border-radius: 999px;
   background: #11a0db;
   color: #fff;
@@ -146,6 +148,42 @@ select.input {
   color: #111;
 }
 .chipInput::placeholder { color: #8a8a8a; }
+
+/* Our own suggestion list under the topics box. */
+.topicsBox { position: relative; padding-right: calc(34 * var(--u)); }
+.topicsArrow {
+  position: absolute;
+  right: calc(12 * var(--u));
+  top: 50%;
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  transform: translateY(-50%);
+  color: #707070;
+  pointer-events: none;
+}
+.topicsMenu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 20;
+  max-height: 220px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: calc(8 * var(--u));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+.topicsOption {
+  padding: 8px calc(14 * var(--u));
+  font-size: calc(16 * var(--u));
+  color: #111;
+  cursor: pointer;
+}
+.topicsOption:hover, .topicsOptionActive { background: #e8f5fc; color: #0b5e94; }
 
 .error { margin: calc(-31 * var(--u)) 0 calc(-25 * var(--u)); font-size: calc(13 * var(--u)); color: #c62828; }
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
@@ -461,6 +499,7 @@ select.input {
   .chip { font-size: 15px; }
   .chips { min-height: 46px; }
   .chipInput { font-size: 16px; }
+  .topicsOption { font-size: 16px; }
   .error { margin: -8px 0 -6px; }
   .joinButton { width: 100%; }
 
