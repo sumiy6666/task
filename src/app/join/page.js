@@ -24,7 +24,7 @@ const SAMPLE_TOPICS = ['Reporting and Accounting', 'Tax & Legal', 'Technology an
 const FAQS = [
   { q: 'What is AV Community?', a: 'A private community for the people who look after family wealth: finance, accounting, investment and operations teams in family offices. Members trade notes, take part in polls and meet at sessions and roundtables.' },
   { q: 'Who can join?', a: 'Anyone who works in or with a family office. Our team reviews each request to keep the community made up of peers.' },
-  { q: 'Does it cost anything?', a: 'No. It’s free.' },
+  { q: 'Does it cost anything?', a: 'No. AV Community is free to join and free to use.' },
   { q: 'Do I need to use Asset Vantage to join?', a: 'No. The community is open to family office professionals whatever tools they use.' },
   { q: 'What is Asset Vantage?', a: 'A platform that brings a family’s investments, accounting and reporting together in one consolidated view. It began inside a family office that needed exactly that.' },
   { q: 'Who uses Asset Vantage?', a: 'Single and multi-family offices, and the finance and investment teams who run them.' },

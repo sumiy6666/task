@@ -29,7 +29,6 @@
   font-size: min(1.23vw, 16px);
   color: #111;
   text-align: left;
-  text-transform: capitalize;
 }
 .question:hover, .open .question { color: var(--color-primary); }
 .sign { flex-shrink: 0; font-size: min(1.54vw, 20px); font-weight: 300; line-height: 1; color: #111; }
